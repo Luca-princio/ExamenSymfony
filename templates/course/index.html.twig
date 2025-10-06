@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+{% block title %}Suivi des Courses{% endblock %}
+{% block body %}
+<div class="card shadow p-4">
+    <h2 class="mb-3 text-success">🚗 Suivi des Courses</h2>
+    <a href="{{ path('app_course_new') }}" class="btn btn-primary mb-4">➕ Nouvelle Course</a>
+    <table class="table table-hover align-middle">
+        <thead class="table-success">
+            <tr><th>ID</th><th>Chauffeur</th><th>Statut</th><th>Demande</th></tr>
+        </thead>
+        <tbody>
+        {% for c in courses %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.chauffeur }}</td>
+                <td>
+                    <span class="badge
+                        {% if c.statut == 'En attente' %}bg-warning
+                        {% elseif c.statut == 'En cours' %}bg-primary
+                        {% elseif c.statut == 'Terminée' %}bg-success
+                        {% endif %}">
+                        {{ c.statut }}
+                    </span>
+                </td>
+                <td>#{{ c.demande.id }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4" class="text-center text-muted">Aucune course trouvée.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+{% block title %}Liste des Demandes{% endblock %}
+{% block body %}
+<div class="card shadow p-4">
+    <h2 class="mb-3 text-primary">📋 Liste des Demandes</h2>
+    <a href="{{ path('app_demande_new') }}" class="btn btn-success mb-3">➕ Nouvelle Demande</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th><th>Fauteuil</th><th>Accompagnant</th><th>Rampe</th><th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for d in demandes %}
+            <tr>
+                <td>{{ d.id }}</td>
+                <td>{{ d.fauteuil ? 'Oui' : 'Non' }}</td>
+                <td>{{ d.accompagnant ? 'Oui' : 'Non' }}</td>
+                <td>{{ d.rampe ? 'Oui' : 'Non' }}</td>
+                <td>{{ d.dateHeure|date('d/m/Y H:i') }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5" class="text-center text-muted">Aucune demande trouvée.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Course{% endblock %}
+
+{% block body %}
+<div class="card shadow p-4">
+    <h2 class="mb-3 text-success">➕ Nouvelle Course</h2>
+    <a href="{{ path('app_course_new') }}" class="btn btn-primary mb-3">➕ Nouvelle Course</a>
+    {{ form_start(form) }}
+        <div class="row">
+            <div class="col-md-6">
+                {{ form_row(form.chauffeur, {
+                    'attr': {'class': 'form-control', 'placeholder': 'Nom du chauffeur'}
+                }) }}
+            </div>
+            <div class="col-md-6">
+                {{ form_row(form.statut, {
+                    'attr': {'class': 'form-control'}
+                }) }}
+            </div>
+        </div>
+        
+        <div class="row mt-3">
+            <div class="col-md-12">
+                {{ form_row(form.demande, {
+                    'attr': {'class': 'form-control'}
+                }) }}
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success">
+                ✅ Créer la Course
+            </button>
+            <a href="{{ path('app_course_index') }}" class="btn btn-secondary">
+                ↩️ Retour à la liste
+            </a>
+        </div>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

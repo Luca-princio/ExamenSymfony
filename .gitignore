@@ -1,10 +1,24 @@
-
 ###> symfony/framework-bundle ###
 /.env.local
 /.env.local.php
 /.env.*.local
-/config/secrets/prod/prod.decrypt.private.php
-/public/bundles/
+/config/secrets/prod/prod.*
 /var/
 /vendor/
 ###< symfony/framework-bundle ###
+
+###> symfony/phpunit-bridge ###
+.phpunit
+.phpunit.result.cache
+/phpunit.xml
+###< symfony/phpunit-bridge ###
+
+###> doctrine/doctrine-bundle ###
+/var/cache/*
+/var/log/*
+/var/sessions/*
+###< doctrine/doctrine-bundle ###
+
+# Fichiers de développement
+/public/bundles/
+/node_modules/

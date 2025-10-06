@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Demande{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2 class="mb-4 text-primary">➕ Nouvelle Demande</h2>
+        <a href="{{ path('app_demande_new') }}" class="btn btn-success mb-3">➕ Nouvelle Demande</a>
+        
+        {{ form_start(form) }}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form_label(form.nom) }}
+                    {{ form_widget(form.nom, {
+                        'attr': {
+                            'class': 'form-control', 
+                            'placeholder': 'Nom de la demande'
+                        }
+                    }) }}
+                    {{ form_errors(form.nom) }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form_label(form.description) }}
+                    {{ form_widget(form.description, {
+                        'attr': {
+                            'class': 'form-control', 
+                            'placeholder': 'Description'
+                        }
+                    }) }}
+                    {{ form_errors(form.description) }}
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">
+                    ✅ Créer la Demande
+                </button>
+                <a href="{{ path('app_demande_index') }}" class="btn btn-secondary">
+                    ↩️ Retour à la liste
+                </a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}
