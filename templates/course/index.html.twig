@@ -1,33 +1,108 @@
 {% extends 'base.html.twig' %}
+
 {% block title %}Suivi des Courses{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .fade-in {
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-custom {
+        border-radius: 15px;
+        transition: 0.3s;
+    }
+
+    .card-custom:hover {
+        transform: scale(1.01);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .table-hover tbody tr:hover {
+        transform: scale(1.01);
+        transition: 0.2s;
+        background-color: #f8f9fa;
+    }
+
+    .badge {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        border-radius: 20px;
+    }
+
+    .btn-animated {
+        transition: 0.3s;
+    }
+
+    .btn-animated:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+</style>
+{% endblock %}
+
 {% block body %}
-<div class="card shadow p-4">
-    <h2 class="mb-3 text-success">🚗 Suivi des Courses</h2>
-    <a href="{{ path('app_course_new') }}" class="btn btn-primary mb-4">➕ Nouvelle Course</a>
-    <table class="table table-hover align-middle">
-        <thead class="table-success">
-            <tr><th>ID</th><th>Chauffeur</th><th>Statut</th><th>Demande</th></tr>
-        </thead>
-        <tbody>
-        {% for c in courses %}
-            <tr>
-                <td>{{ c.id }}</td>
-                <td>{{ c.chauffeur }}</td>
-                <td>
-                    <span class="badge
-                        {% if c.statut == 'En attente' %}bg-warning
-                        {% elseif c.statut == 'En cours' %}bg-primary
-                        {% elseif c.statut == 'Terminée' %}bg-success
-                        {% endif %}">
-                        {{ c.statut }}
-                    </span>
-                </td>
-                <td>#{{ c.demande.id }}</td>
-            </tr>
-        {% else %}
-            <tr><td colspan="4" class="text-center text-muted">Aucune course trouvée.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
+<div class="container mt-4 fade-in">
+    <div class="card card-custom shadow p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-success mb-0">🚗 Suivi des Courses</h2>
+            <a href="{{ path('app_course_new') }}" class="btn btn-primary btn-animated">
+                ➕ Nouvelle Course
+            </a>
+        </div>
+
+        <table class="table table-hover align-middle text-center">
+            <thead class="table-success">
+                <tr>
+                    <th>ID</th>
+                    <th>Chauffeur</th>
+                    <th>Statut</th>
+                    <th>Demande</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for c in courses %}
+                <tr class="fade-in">
+                    <td><strong>#{{ c.id }}</strong></td>
+
+                    <td>
+                        <span class="fw-bold text-dark">
+                            {{ c.chauffeur }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge
+                            {% if c.statut == 'En attente' %}bg-warning text-dark
+                            {% elseif c.statut == 'En cours' %}bg-primary
+                            {% elseif c.statut == 'Terminée' %}bg-success
+                            {% endif %}">
+                            {{ c.statut }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="text-muted">
+                            #{{ c.demande.id }}
+                        </span>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-4">
+                        🚫 Aucune course trouvée
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
 </div>
 {% endblock %}

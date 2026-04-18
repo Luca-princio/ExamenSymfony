@@ -1,28 +1,123 @@
 {% extends 'base.html.twig' %}
+
 {% block title %}Liste des Demandes{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .fade-in {
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-custom {
+        border-radius: 20px;
+        transition: 0.3s;
+    }
+
+    .card-custom:hover {
+        transform: scale(1.01);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .table-hover tbody tr {
+        transition: 0.2s;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f3f5;
+        transform: scale(1.01);
+    }
+
+    .badge-custom {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+    }
+
+    .btn-animated {
+        transition: 0.3s;
+        border-radius: 10px;
+    }
+
+    .btn-animated:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+</style>
+{% endblock %}
+
 {% block body %}
-<div class="card shadow p-4">
-    <h2 class="mb-3 text-primary">📋 Liste des Demandes</h2>
-    <a href="{{ path('app_demande_new') }}" class="btn btn-success mb-3">➕ Nouvelle Demande</a>
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>ID</th><th>Fauteuil</th><th>Accompagnant</th><th>Rampe</th><th>Date</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for d in demandes %}
-            <tr>
-                <td>{{ d.id }}</td>
-                <td>{{ d.fauteuil ? 'Oui' : 'Non' }}</td>
-                <td>{{ d.accompagnant ? 'Oui' : 'Non' }}</td>
-                <td>{{ d.rampe ? 'Oui' : 'Non' }}</td>
-                <td>{{ d.dateHeure|date('d/m/Y H:i') }}</td>
-            </tr>
-        {% else %}
-            <tr><td colspan="5" class="text-center text-muted">Aucune demande trouvée.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
+<div class="container mt-4 fade-in">
+
+    <div class="card card-custom shadow p-4">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary mb-0">📋 Liste des Demandes</h2>
+            <a href="{{ path('app_demande_new') }}" class="btn btn-success btn-animated">
+                ➕ Nouvelle Demande
+            </a>
+        </div>
+
+        <!-- TABLE -->
+        <table class="table table-hover align-middle text-center">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Fauteuil</th>
+                    <th>Accompagnant</th>
+                    <th>Rampe</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for d in demandes %}
+                <tr class="fade-in">
+                    <td><strong>#{{ d.id }}</strong></td>
+
+                    <td>
+                        <span class="badge badge-custom 
+                            {{ d.fauteuil ? 'bg-success' : 'bg-secondary' }}">
+                            {{ d.fauteuil ? '✔ Oui' : '✖ Non' }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge badge-custom 
+                            {{ d.accompagnant ? 'bg-success' : 'bg-secondary' }}">
+                            {{ d.accompagnant ? '✔ Oui' : '✖ Non' }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge badge-custom 
+                            {{ d.rampe ? 'bg-success' : 'bg-secondary' }}">
+                            {{ d.rampe ? '✔ Oui' : '✖ Non' }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="text-muted">
+                            {{ d.dateHeure|date('d/m/Y H:i') }}
+                        </span>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        🚫 Aucune demande trouvée
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
 </div>
 {% endblock %}

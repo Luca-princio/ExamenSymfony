@@ -22,10 +22,22 @@ class Demande
     #[ORM\Column]
     private ?bool $rampe = false;
 
+    #[ORM\Column(length: 255)]
+    private ?string $nom = null;
+
+    #[ORM\Column(type: 'text')]
+    private ?string $description = null;
+
     #[ORM\Column(type: 'datetime')]
     private ?\DateTimeInterface $dateHeure = null;
 
     public function getId(): ?int { return $this->id; }
+
+    public function getNom(): ?string { return $this->nom; }
+    public function setNom(string $nom): static { $this->nom = $nom; return $this; }
+
+    public function getDescription(): ?string { return $this->description; }
+    public function setDescription(string $description): static { $this->description = $description; return $this; }
 
     public function isFauteuil(): ?bool { return $this->fauteuil; }
     public function setFauteuil(bool $fauteuil): static { $this->fauteuil = $fauteuil; return $this; }
